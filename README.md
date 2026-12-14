@@ -9,6 +9,8 @@
 
 New to Square Cloud? Follow these steps in order. You will create an account, choose a plan and upload a ready-made zip: no coding needed.
 
+> 💡 **Installing from the template catalog in the Square Cloud dashboard?** The dashboard asks for your email, generates the password and shows it once at the end of the installation: save it. The steps below are for uploading the `project.zip` yourself.
+
 ### 1️⃣ Create your Square Cloud account
 
 Sign up on the [Square Cloud signup page](https://squarecloud.app/en/signup) with your email.
@@ -28,10 +30,12 @@ Download **`project.zip`** from the [latest release](https://github.com/squarecl
 1. Open the [Square Cloud upload page](https://squarecloud.app/en/dashboard/new).
 2. Select the **zip** option and send the `project.zip` you downloaded.
 3. Select **Web Publication** and choose a subdomain, for example `my-pgadmin`. Your pgAdmin will be at `https://my-pgadmin.squareweb.app`.
-4. Open **Advanced configuration** and add these environment variables. pgAdmin uses them to create your login on the first start:
+4. Open **Advanced configuration** and fill in these environment variables, which come empty. pgAdmin uses them to create your login on the first start:
    - `PGADMIN_SETUP_EMAIL`: the email you will log in with
-   - `PGADMIN_SETUP_PASSWORD`: a strong password
+   - `PGADMIN_SETUP_PASSWORD`: a strong password, only yours (for example, the output of `openssl rand -base64 24`)
 5. Click **Deploy**.
+
+pgAdmin does not start while either variable is empty. It only reads them when it creates its database, on the first start: to change your email or password later, use pgAdmin's own settings.
 
 ![Uploading a project to Square Cloud](https://cdn.squarecloud.app/docs/articles/dashboard/uploading.gif)
 
@@ -45,7 +49,7 @@ Open `https://my-pgadmin.squareweb.app` and log in with the email and password y
 
 ## 📦 What's inside
 
-- **pgAdmin 9.18**, served by **Gunicorn 26.2**, both pinned in `requirements.txt`.
+- **pgAdmin 9.19**, served by **Gunicorn 27.0**, both pinned in `requirements.txt`.
 - `main.py` starts pgAdmin on port 80 with a single worker (more workers cause CSRF errors).
 - `config_local.py` keeps pgAdmin's data in the `.pgadmin4` folder of your application.
 

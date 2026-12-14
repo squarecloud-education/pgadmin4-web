@@ -1,4 +1,11 @@
 import importlib.util, os, subprocess
+from config_local import SQLITE_PATH
+
+# pgAdmin creates its first login from these variables only when it creates its database. Without them it would
+# create a login nobody can use, so refuse to start until both are set.
+if not os.path.exists(SQLITE_PATH) and not (os.environ.get("PGADMIN_SETUP_EMAIL") and os.environ.get("PGADMIN_SETUP_PASSWORD")):
+    print("Set PGADMIN_SETUP_EMAIL and PGADMIN_SETUP_PASSWORD in the app environment variables, then restart.", flush=True)
+    raise SystemExit(1)
 
 # Define some constants and paths to use later
 CPU_COUNT = os.cpu_count()

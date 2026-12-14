@@ -1,2 +1,2 @@
-pgadmin4==9.18
-gunicorn==26.2.0
+pgadmin4==9.19
+gunicorn==27.0.1
